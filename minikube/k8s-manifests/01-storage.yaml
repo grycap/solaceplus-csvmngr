@@ -1,0 +1,127 @@
+# 1. PostgreSQL Data Directory
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: solaceplus-pgdata-pv
+spec:
+  capacity:
+    storage: 5Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  claimRef:
+    namespace: solaceplus
+    name: solaceplus-pgdata-pvc
+  hostPath:
+    path: /var/hostpath-provisioner/solaceplus-pgdata
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: solaceplus-pgdata-pvc
+  namespace: solaceplus
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+---
+# 2. PostgreSQL Init SQL Directory
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: solaceplus-db-init-pv
+spec:
+  capacity:
+    storage: 100Mi
+  accessModes:
+    - ReadOnlyMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  claimRef:
+    namespace: solaceplus
+    name: solaceplus-db-init-pvc
+  hostPath:
+    path: /var/hostpath-provisioner/solaceplus-db-init
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: solaceplus-db-init-pvc
+  namespace: solaceplus
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadOnlyMany
+  resources:
+    requests:
+      storage: 100Mi
+---
+# 3. Keycloak Realm Import Directory
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: solaceplus-keycloak-import-pv
+spec:
+  capacity:
+    storage: 100Mi
+  accessModes:
+    - ReadOnlyMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  claimRef:
+    namespace: solaceplus
+    name: solaceplus-keycloak-import-pvc
+  hostPath:
+    path: /var/hostpath-provisioner/solaceplus-keycloak-import
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: solaceplus-keycloak-import-pvc
+  namespace: solaceplus
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadOnlyMany
+  resources:
+    requests:
+      storage: 100Mi
+---
+# 4. Keycloak Persistent Data Directory
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: solaceplus-keycloak-data-pv
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: manual
+  claimRef:
+    namespace: solaceplus
+    name: solaceplus-keycloak-data-pvc
+  hostPath:
+    path: /var/hostpath-provisioner/solaceplus-keycloak-data
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: solaceplus-keycloak-data-pvc
+  namespace: solaceplus
+spec:
+  storageClassName: manual
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi

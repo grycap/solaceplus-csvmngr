@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: db
+  namespace: solaceplus
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: db
+  template:
+    metadata:
+      labels:
+        app: db
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:16-alpine
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              valueFrom:
+                configMapKeyRef:
+                  name: solaceplus-config
+                  key: SANDBOX_DB
+            - name: POSTGRES_USER
+              valueFrom:
+                secretKeyRef:
+                  name: solaceplus-secrets
+                  key: USER_DB
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: solaceplus-secrets
+                  key: PASS_DB
+          volumeMounts:
+            - name: pgdata
+              mountPath: /var/lib/postgresql/data
+            - name: db-init
+              mountPath: /docker-entrypoint-initdb.d
+              readOnly: true
+          readinessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
+            initialDelaySeconds: 5
+            periodSeconds: 5
+      volumes:
+        - name: pgdata
+          persistentVolumeClaim:
+            claimName: solaceplus-pgdata-pvc
+        - name: db-init
+          persistentVolumeClaim:
+            claimName: solaceplus-db-init-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: db
+  namespace: solaceplus
+spec:
+  selector:
+    app: db
+  ports:
+    - port: 5432
+      targetPort: 5432

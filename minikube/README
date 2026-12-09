@@ -1,0 +1,9 @@
+/var/hostpath-provisioner/
+├── solaceplus-pgdata/            # Leave empty (PostgreSQL initializes its data directory here)
+├── solaceplus-db-init/           # Copy db/init.sql here
+│   └── init.sql
+├── solaceplus-keycloak-import/   # Copy keycloak/realm-export.json here
+│   └── realm-export.json
+└── solaceplus-keycloak-data/     # Leave empty (Keycloak stores its persistent H2 database here)
+
+

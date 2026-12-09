@@ -1,0 +1,31 @@
+{
+  "realm": "csv-validator",
+  "enabled": true,
+  "registrationAllowed": true,
+  "loginWithEmailAllowed": true,
+  "registrationEmailAsUsername": true,
+  "roles": {
+    "realm": [
+      {
+        "name": "Data Holder",
+        "description": "Can upload CSVs and submit them for validation"
+      },
+      {
+        "name": "Data Manager",
+        "description": "Can review, approve, or request changes on submissions"
+      }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "csv-app",
+      "enabled": true,
+      "secret": "csv-app-secret",
+      "publicClient": false,
+      "directAccessGrantsEnabled": true,
+      "standardFlowEnabled": true,
+      "redirectUris": ["http://localhost:5173/*"],
+      "webOrigins": ["http://localhost:5173"]
+    }
+  ]
+}
